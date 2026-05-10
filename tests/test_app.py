@@ -7,6 +7,7 @@ def test_fastapi_health_and_tool_call() -> None:
     client = TestClient(create_app())
 
     assert client.get("/healthz").json() == {"status": "ok"}
+    assert client.get("/tools").json()["tools"][0]["name"] == "read_project_status"
 
     token_response = client.post(
         "/demo/token",

@@ -6,7 +6,7 @@ from .audit import AuditRecorder
 from .auth import AuthError, authenticate_local_token
 from .boundaries import BoundaryError, fetch_allowed_page
 from .quotas import InMemoryQuotaStore, QuotaError
-from .scopes import ScopeError, require_scope
+from .scopes import ScopeError, list_tools, require_scope
 from .settings import Settings, get_settings
 
 DOCS_FIXTURE = [
@@ -40,6 +40,9 @@ class LocalToolDispatcher:
         self.settings = settings or get_settings()
         self.quota_store = quota_store or InMemoryQuotaStore(limit=self.settings.quota_limit)
         self.audit = audit or AuditRecorder()
+
+    def list_tools(self) -> list[dict[str, str]]:
+        return list_tools()
 
     def call_tool(
         self,

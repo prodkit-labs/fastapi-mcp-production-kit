@@ -35,6 +35,17 @@ TOOLS: dict[str, ToolDefinition] = {
 }
 
 
+def list_tools() -> list[dict[str, str]]:
+    return [
+        {
+            "name": tool.name,
+            "required_scope": tool.required_scope,
+            "description": tool.description,
+        }
+        for tool in TOOLS.values()
+    ]
+
+
 def require_scope(subject: Subject, tool_name: str) -> None:
     tool = TOOLS.get(tool_name)
     if tool is None:

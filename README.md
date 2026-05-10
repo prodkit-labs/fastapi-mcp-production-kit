@@ -22,7 +22,7 @@ This kit helps you answer:
 
 Ships today:
 
-- FastAPI app factory with `/healthz`, demo token, and tool-call endpoints
+- FastAPI app factory with `/healthz`, tool discovery, demo token, and tool-call endpoints
 - Local MCP-style tool dispatcher with three tools
 - HMAC-signed local demo tokens
 - Per-tool scope checks
@@ -49,6 +49,12 @@ Run the FastAPI app:
 
 ```bash
 uvicorn prodkit_mcp.app:app --reload
+```
+
+List available tools:
+
+```bash
+curl -s http://127.0.0.1:8000/tools
 ```
 
 Create a demo token:

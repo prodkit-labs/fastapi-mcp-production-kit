@@ -1,5 +1,16 @@
 from prodkit_mcp.auth import Subject
-from prodkit_mcp.scopes import ScopeError, require_scope
+from prodkit_mcp.scopes import ScopeError, list_tools, require_scope
+
+
+def test_list_tools_exposes_public_tool_metadata() -> None:
+    tools = list_tools()
+
+    assert {tool["name"] for tool in tools} == {
+        "read_project_status",
+        "search_docs_fixture",
+        "fetch_allowed_page",
+    }
+    assert all(tool["required_scope"] for tool in tools)
 
 
 def test_scope_allows_matching_tool() -> None:

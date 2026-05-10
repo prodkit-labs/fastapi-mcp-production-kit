@@ -8,19 +8,21 @@ from .settings import get_settings
 
 try:
     from fastapi import Depends, FastAPI, Header
-    from pydantic import BaseModel
+    from pydantic import BaseModel, Field
 except ModuleNotFoundError:  # pragma: no cover - import guard for core-only tests
-    Depends = FastAPI = Header = BaseModel = None  # type: ignore[assignment]
+    Depends = FastAPI = Header = BaseModel = Field = None  # type: ignore[assignment]
 
 
 if BaseModel is not None:
 
     class TokenRequest(BaseModel):
         subject_id: str = "local-developer"
-        scopes: list[str] = ["project:read", "docs:search", "web:fetch"]
+        scopes: list[str] = Field(
+            default_factory=lambda: ["project:read", "docs:search", "web:fetch"]
+        )
 
     class ToolCallRequest(BaseModel):
-        arguments: dict[str, Any] = {}
+        arguments: dict[str, Any] = Field(default_factory=dict)
 
 
 def create_app() -> Any:
@@ -46,6 +48,10 @@ def create_app() -> Any:
     @app.get("/healthz")
     def healthz() -> dict[str, str]:
         return {"status": "ok"}
+
+    @app.get("/tools")
+    def list_available_tools() -> dict[str, list[dict[str, str]]]:
+        return {"tools": dispatcher.list_tools()}
 
     @app.post("/demo/token")
     def create_demo_token(request: TokenRequest) -> dict[str, str]:
