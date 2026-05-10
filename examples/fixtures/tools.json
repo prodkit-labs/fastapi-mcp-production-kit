@@ -1,0 +1,14 @@
+[
+  {
+    "name": "read_project_status",
+    "required_scope": "project:read"
+  },
+  {
+    "name": "search_docs_fixture",
+    "required_scope": "docs:search"
+  },
+  {
+    "name": "fetch_allowed_page",
+    "required_scope": "web:fetch"
+  }
+]

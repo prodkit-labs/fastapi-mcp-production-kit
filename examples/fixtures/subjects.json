@@ -1,0 +1,10 @@
+[
+  {
+    "subject_id": "local-developer",
+    "scopes": ["project:read", "docs:search", "web:fetch"]
+  },
+  {
+    "subject_id": "docs-reader",
+    "scopes": ["docs:search"]
+  }
+]
